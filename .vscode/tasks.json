@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: clang build active file",
+            "command": "/usr/bin/clang++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-g",
+                "-I${workspaceFolder}/dependency/include",
+                "-L${workspaceFolder}/dependency/library",
+                "${workspaceFolder}/*.cpp",
+                "${workspaceFolder}/glad.c",
+                "${workspaceFolder}/dependency/library/libglfw.3.4.dylib",
+                "-o",
+                "${fileDirname}/app",
+                "-framework",
+                "OpenGL",
+                "-framework",
+                "Cocoa",
+                "-framework",
+                "IOKit",
+                "-framework",
+                "CoreVideo",
+                "-framework",
+                "CoreFoundation",
+                "-Wno-deprecated",
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "detail": "compiler: /usr/bin/clang"
+        }
+    ]
+}
